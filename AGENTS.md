@@ -84,3 +84,37 @@
 53. The owner reports independent bounded acceptance of exact PR48 2d67d191d91721178f0de937f7cdbaedef38eb5a with no actionable findings and authorizes publishing the corrected integration branch/draft after local checks, followed by terminal exact-head CI and separate composition review. Preserve source heads and excluded cache-isolation 6b14013; historical failures still lack causal attribution. Main merge, release, deployment, credentials and paid/live calls remain separate and unauthorized by this handoff.
 
 54. Founder direction on 2026-10-18 replaces required GitHub Actions with saved-environment qualification and exact-byte Cloudflare connector promotion from main fd44aeb5111145e12785a076fcc27dd323d6a193. Preserve canonical Git source, full local checks and independent review, candidate inventory/digests, closed staging/noindex, expected-active/version preflight, durable local receipts/recovery and retained-version rollback. Remove executable Actions workflows; retain historical evidence and equivalent runnable commands. Do not substitute Workers Builds, export credentials/JWTs or silently weaken admission. Asset/completion JWTs stay inside one connector execution; parent coordinates connector operations/review. No production deployment, credential/security change or live write is performed by implementation. Report exact checkpoint, actual complete local qualification and unperformed live checks.
+
+## Cost and billing rules (hard rules)
+
+GitHub Actions minutes and Cloudflare usage are billed. Do not silently add cost. Keep quality and delivery high; cut only waste.
+
+### GitHub Actions
+
+- Do not add new workflows, scheduled or cron jobs, matrix expansions, larger runners, or longer timeouts without founder approval.
+- Never add polling or sleep loops in CI.
+- Full checks run only when a pull request is marked ready for review and when it merges to the default branch. Draft pull requests and docs-only changes run cheap checks only.
+- Always use concurrency with `cancel-in-progress`, and cache dependencies between runs.
+- Respect the `CI_RUNS_ON` variable where it is present.
+- Do not push many tiny commits just to re-trigger CI. Batch your work.
+
+### Cloudflare
+
+- Do not add new paid products, Workers, D1, R2, KV, Queues, Durable Objects, cron triggers, or AI usage without founder approval.
+- Every D1 query on a request path must use an index. Check with `EXPLAIN QUERY PLAN`. Never run `COUNT(*)` or full-table reads on a request path — cache those results.
+- Public GET pages and APIs must send edge-cacheable headers (`s-maxage` plus `stale-while-revalidate`) unless the response is personalized.
+- Keep observability head sampling at about `0.1`. Do not raise it.
+- Do not store duplicate copies of large data in staging buckets.
+- Workers Builds is for builds and deploys only. Tests run in GitHub CI.
+
+### Bots and existing protections
+
+- Never remove existing WAF, bot, rate-limit, or crawler-block rules without founder approval.
+
+### Cost impact in every pull request
+
+- Any change that can add recurring cost must be called out in the pull request description under a `Cost impact` heading, with an estimate. If you are unsure, ask the founder first.
+
+### Do not delete unrelated resources
+
+- Never delete resources that are not clearly owned by this repository.
